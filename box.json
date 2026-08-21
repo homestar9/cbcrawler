@@ -1,0 +1,81 @@
+{
+    "name":"cbcrawler",
+    "version":"1.0.0",
+    "location":"forgeboxStorage",
+    "author":"Angry Sam Productions, Inc.",
+    "homepage":"https://github.com/homestar9/cbcrawler",
+    "documentation":"https://github.com/homestar9/cbcrawler",
+    "repository":{
+        "type":"git",
+        "url":"https://github.com/homestar9/cbcrawler"
+    },
+    "bugs":"https://github.com/homestar9/cbcrawler/issues",
+    "shortDescription":"A reusable website crawler for ColdBox applications",
+    "slug":"cbcrawler",
+    "type":"modules",
+    "keywords":"crawler,spider,scraper,links,coldbox,jsoup,playwright",
+    "license":[
+        {
+            "type":"MIT",
+            "url":"https://opensource.org/license/mit"
+        }
+    ],
+    "contributors":[],
+    "dependencies":{
+        "cbjavaloader":"^2.3.0+2"
+    },
+    "devDependencies":{
+        "commandbox-cfformat":"*",
+        "commandbox-dotenv":"*",
+        "commandbox-cfconfig":"*"
+    },
+    "ignore":[
+        "**/.*",
+        "modules",
+        "test-harness",
+        "/server*.json",
+        "build",
+        "AGENTS.md",
+        "CLAUDE.md"
+    ],
+    "scripts":{
+        "install:dependencies":"install && cd test-harness && install",
+        "format":"cfformat run models,test-harness/tests/,ModuleConfig.cfc --overwrite",
+        "format:watch":"cfformat watch models,test-harness/tests/,ModuleConfig.cfc ./.cfformat.json",
+        "format:check":"cfformat check models,test-harness/tests/,ModuleConfig.cfc ./.cfformat.json",
+        "start:boxlang":"server start serverConfigFile=server-boxlang-cfml@1.json",
+        "start:lucee5":"server start serverConfigFile=server-lucee@5.json",
+        "start:lucee6":"server start serverConfigFile=server-lucee@6.json",
+        "start:2023":"server start serverConfigFile=server-adobe@2023.json",
+        "stop:boxlang":"server stop serverConfigFile=server-boxlang-cfml@1.json",
+        "stop:lucee5":"server stop serverConfigFile=server-lucee@5.json",
+        "stop:lucee6":"server stop serverConfigFile=server-lucee@6.json",
+        "stop:2023":"server stop serverConfigFile=server-adobe@2023.json",
+        "logs:boxlang":"server log serverConfigFile=server-boxlang-cfml@1.json",
+        "logs:lucee5":"server log serverConfigFile=server-lucee@5.json --follow",
+        "logs:lucee6":"server log serverConfigFile=server-lucee@6.json --follow",
+        "logs:2023":"server log serverConfigFile=server-adobe@2023.json --follow",
+        "forget:boxlang":"server forget serverConfigFile=server-boxlang-cfml@1.json",
+        "forget:lucee5":"server forget serverConfigFile=server-lucee@5.json",
+        "forget:lucee6":"server forget serverConfigFile=server-lucee@6.json",
+        "forget:2023":"server forget serverConfigFile=server-adobe@2023.json",
+        "test:engines":"task run taskFile=build/TestEngines.cfc",
+        "bump:alpha":"task run taskFile=build/Bump.cfc :level=preminor :preid=alpha",
+        "release"         : "task run taskFile=build/Release.cfc target=run :version=`package show version`",
+        "release:hotfix":"task run taskFile=build/Release.cfc target=run :version=`package show version` :skipTests=true",
+        "bump:patch":"task run taskFile=build/Bump.cfc :level=patch",
+        "build:package":"task run taskFile=build/Build.cfc :projectName=`package show slug` :version=`package show version`",
+        "bump:beta":"task run taskFile=build/Bump.cfc :level=preminor :preid=beta",
+        "release:dryrun":"task run taskFile=build/Release.cfc target=run :version=`package show version` :dryRun=true",
+        "release:check":"task run taskFile=build/Doctor.cfc",
+        "bump:major":"task run taskFile=build/Bump.cfc :level=major",
+        "bump:prerelease":"task run taskFile=build/Bump.cfc :level=prerelease",
+        "bump:minor":"task run taskFile=build/Bump.cfc :level=minor"
+    },
+    "testbox":{
+        "runner":"http://localhost:61003/tests/runner.cfm"
+    },
+    "installPaths":{
+        "cbjavaloader":"modules/cbjavaloader/"
+    }
+}

@@ -1,0 +1,22 @@
+{
+    "name":"cbcrawler Test Harness",
+    "version":"0.0.0",
+    "slug":"cbcrawler-test-harness",
+    "private":true,
+    "description":"",
+    "dependencies":{
+        "coldbox":"^8.0.0"
+    },
+    "devDependencies":{
+        "testbox":"*",
+        "cbPlaywright":"^1.52.1"
+    },
+    "installPaths":{
+        "coldbox":"coldbox/",
+        "testbox":"testbox/",
+        "cbPlaywright":"modules/cbPlaywright/"
+    },
+    "testbox":{
+        "runner":"http://localhost:61003/tests/runner.cfm"
+    }
+}
