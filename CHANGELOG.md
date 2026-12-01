@@ -5,12 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.0.0] - Unreleased
+## [Unreleased]
 
 ### Added
 
 - First release. The crawler was extracted from
-  [sitemap-spider](https://github.com/homestar9/sitemap-spider) 1.x so any
+  [sitemap-spider](https://github.com/homestar9/sitemap-generator) 1.x (now sitemap-generator) so any
   ColdBox application can crawl a website without generating a sitemap.
 - `Crawler.crawl( urls, options, progress, onPage )` crawls a site and returns
   its pages, broken URLs, ignored URLs, and redirects.
@@ -32,4 +32,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `fetchedAt`, the date the crawler fetched the page, plus the existing
   `depth` value that consumers can turn into any score they want.
 - `lastModified` is always an empty string when unknown. The old
-  `lastModFallback = "crawlTime"` substitution now lives in sitemap-spider.
+  `lastModFallback = "crawlTime"` substitution now lives in sitemap-generator.
+- Bundles jsoup 1.24.1.
+- Requires cbjavaloader 2.7.0, which no longer shares one class loader across
+  every application on the server.
+- The default `notAllowedPattern` also skips `.avif`, `.ico`, `.bmp`, `.tif`,
+  `.map`, font, audio, video, `.zip`, and `.gz` URLs, and it matches file
+  URLs that end in a query string, such as `site.css?v=3`. These URLs go to
+  the asset check instead of being fetched as pages. PDFs are still crawled.

@@ -161,6 +161,21 @@ component extends="coldbox.system.testing.BaseTestCase" appMapping="root" {
 					expect( variables.parser.isUrlAllowed( "http://other.test/contact.cfm" ) ).toBeFalse();
 				} );
 
+				it( "rejects modern image, icon, font, and media URLs", function(){
+					var blocked = [ "photo.avif", "favicon.ico", "font.woff2", "clip.mp4", "song.mp3", "archive.zip" ];
+					for ( var file in blocked ) {
+						expect( variables.parser.isUrlAllowed( "http://example.test/" & file ) ).toBeFalse( file );
+					}
+				} );
+
+				it( "rejects a cache-busted asset URL with a query string", function(){
+					expect( variables.parser.isUrlAllowed( "http://example.test/site.css?v=3" ) ).toBeFalse();
+				} );
+
+				it( "allows a PDF URL", function(){
+					expect( variables.parser.isUrlAllowed( "http://example.test/assets/docs/whitepaper.pdf" ) ).toBeTrue();
+				} );
+
 			} );
 
 			describe( "getCanonicalUrl() from the Link header", function(){

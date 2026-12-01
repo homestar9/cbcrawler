@@ -2,7 +2,7 @@
 
 **cbcrawler** is a ColdBox module that crawls websites and returns their pages,
 links, and failures. It is the crawler that was extracted from the
-`sitemap-spider` module so other applications (sitemap generators,
+`sitemap-generator` module (formerly sitemap-spider) so other applications (sitemap generators,
 accessibility scanners, link checkers) can reuse it.
 
 This document provides an overview of the project structure, conventions, and
@@ -62,8 +62,12 @@ Two contract details consumers depend on:
 
 - **Runtime:** `cbjavaloader` is the only runtime dependency (`box.json`,
   `ModuleConfig.cfc`). Its `onLoad()` loads the jsoup jar from `lib/` so the
-  Jsoup browser can fetch and parse HTML.
-- **Known consumer:** `sitemap-spider` 2.x depends on this module. Its
+  Jsoup browser can fetch and parse HTML. It is pinned to `2.7.0`, the first
+  version that stops sharing one class loader across every app on the server
+  (that bug made jars go missing).
+- **jsoup:** the jar lives in `lib/` (currently 1.24.1). To upgrade, swap the
+  jar; `onLoad()` loads every jar in that folder.
+- **Known consumer:** `sitemap-generator` 2.x depends on this module. Its
   `SitemapService` passes its own settings through as per-crawl options and
   adds sitemap-only concepts (priority, lastModFallback) on top of the crawl
   result. Do not reintroduce sitemap concepts here.
@@ -101,6 +105,15 @@ http://localhost:61003/tests/runner.cfm
 # Run tests from the CLI using the `box testbox run` command.
 box testbox run runner="http://localhost:61003/tests/runner.cfm" bundles="tests.specs.CrawlerSpec" verbose=false
 ```
+
+## Releasing
+
+Releases use [commandbox-release](https://github.com/homestar9/commandbox-release).
+Settings live in `release.json` (branch, engines, test runner, publish targets).
+Add notes under `## [Unreleased]` in `CHANGELOG.md`, then run
+`box release publish <level> --dryRun` followed by `box release publish <level>`.
+`ModuleConfig.cfc` reads `this.version` from `box.json`, so there are no
+version tokens to replace.
 
 Spec map:
 

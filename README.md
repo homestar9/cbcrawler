@@ -1,13 +1,7 @@
 # cbcrawler
 
 A reusable website crawler for ColdBox applications. Point it at a URL and it
-crawls the site breadth-first, honoring robots.txt, and returns the pages it
-found along with broken URLs, redirects, and skipped URLs.
-
-cbcrawler started life as the crawler inside
-[sitemap-spider](https://github.com/homestar9/sitemap-spider). It was extracted
-so any module can crawl a site — a sitemap generator, an accessibility scanner,
-a broken-link checker — each with its own configuration.
+crawls the site and returns discovered pages, 404s, redirects, and skipped URLs.
 
 ## Requirements
 
@@ -20,8 +14,7 @@ a broken-link checker — each with its own configuration.
 box install cbcrawler
 ```
 
-The module bundles [jsoup](https://jsoup.org/) for HTML fetching and parsing
-and loads it through `cbjavaloader` (installed automatically).
+The module bundles [jsoup](https://jsoup.org/) for HTML fetching and parsing.
 
 ## Quick start
 
@@ -159,7 +152,7 @@ moduleSettings = {
         respectNoIndex    : true,
         userAgent         : "cbcrawler",
         maxCrawlDelay     : 10,      // caps robots.txt Crawl-delay (seconds)
-        notAllowedPattern : "\.(png|webp|svg|gif|js|css|jpg|jpeg)$|javascript:|mailto:|tel:",
+        notAllowedPattern : "\.(png|jpe?g|gif|webp|avif|svg|ico|bmp|tiff?|js|css|map|woff2?|ttf|otf|eot|mp3|mp4|m4a|wav|ogg|webm|mov|zip|gz)(\?.*)?$|javascript:|mailto:|tel:",
         excludePattern    : "",      // regex; matches are skipped as "excluded"
         sessionParams     : "cfid,cftoken,jsessionid,utm_source,utm_medium,utm_campaign,utm_term,utm_content,fbclid,gclid",
         trackInboundLinks : true,    // remember which pages link to failing URLs
@@ -191,6 +184,10 @@ box server start serverConfigFile=server-lucee@6.json
 # Run a spec from the CLI
 box testbox run runner="http://localhost:61003/tests/runner.cfm" bundles="tests.specs.CrawlerSpec" verbose=false
 ```
+
+## Releases
+
+Releases are performed by [`commandbox-release`](https://github.com/homestar9/commandbox-release).
 
 ## License
 
